@@ -4,6 +4,63 @@ class Program
 {
     static void Main(string[] args)
     {
-        Console.WriteLine("Hello Foundation2 World!");
+        Address address1 = new Address(
+            "123 Maple Street",
+            "Boise",
+            "Idaho",
+            "USA");
+
+        Customer customer1 = new Customer(
+            "John Smith",
+            address1);
+
+        Order order1 = new Order(customer1);
+
+        order1.AddProduct(
+            new Product("Wireless Mouse", "P001", 25.99, 2));
+
+        order1.AddProduct(
+            new Product("Keyboard", "P002", 45.50, 1));
+
+        order1.AddProduct(
+            new Product("USB Drive", "P003", 12.99, 3));
+
+        Address address2 = new Address(
+            "456 Oak Avenue",
+            "Toronto",
+            "Ontario",
+            "Canada");
+
+        Customer customer2 = new Customer(
+            "Emma Johnson",
+            address2);
+
+        Order order2 = new Order(customer2);
+
+        order2.AddProduct(
+            new Product("Laptop Stand", "P004", 34.99, 1));
+
+        order2.AddProduct(
+            new Product("Webcam", "P005", 79.99, 1));
+
+        Console.WriteLine("ORDER 1");
+        Console.WriteLine("--------------------");
+        Console.WriteLine("Packing Label:");
+        Console.WriteLine(order1.GetPackingLabel());
+
+        Console.WriteLine("Shipping Label:");
+        Console.WriteLine(order1.GetShippingLabel());
+
+        Console.WriteLine($"Total Cost: ${order1.CalculateTotalCost():F2}");
+
+        Console.WriteLine("\n\nORDER 2");
+        Console.WriteLine("--------------------");
+        Console.WriteLine("Packing Label:");
+        Console.WriteLine(order2.GetPackingLabel());
+
+        Console.WriteLine("Shipping Label:");
+        Console.WriteLine(order2.GetShippingLabel());
+
+        Console.WriteLine($"Total Cost: ${order2.CalculateTotalCost():F2}");
     }
 }
